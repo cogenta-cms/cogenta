@@ -1,5 +1,12 @@
 # @cogenta/forms
 
+## 0.2.25
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @cogenta/channels@0.3.25
+
 ## 0.2.24
 
 ### Patch Changes

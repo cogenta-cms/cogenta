@@ -1,5 +1,12 @@
 # @cogenta/commerce
 
+## 0.5.20
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @cogenta/channels@0.3.25
+
 ## 0.5.19
 
 ### Patch Changes

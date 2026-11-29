@@ -1,5 +1,32 @@
 # @cogenta/cli
 
+## 0.26.1
+
+### Patch Changes
+
+- Updated dependencies [[`659bf4b`](https://github.com/cogenta-cms/cogenta/commit/659bf4b37eeeb30ab716e5e544c7d2869239cea4), [`b1c2c3a`](https://github.com/cogenta-cms/cogenta/commit/b1c2c3a2e5f9ec07973452140e6f4042ea574954)]:
+  - @cogenta/render@0.6.9
+  - @cogenta/theme-kit@0.10.1
+  - @cogenta/agents@0.13.2
+  - @cogenta/api@2.16.1
+  - @cogenta/plugins@0.9.8
+  - @cogenta/starters@0.6.6
+  - @cogenta/theme-association@0.6.9
+  - @cogenta/theme-blog@0.8.5
+  - @cogenta/theme-canonical@1.4.9
+  - @cogenta/theme-docs@0.6.9
+  - @cogenta/theme-ecommerce@1.4.9
+  - @cogenta/theme-entreprise@1.5.9
+  - @cogenta/theme-magazine@1.4.9
+  - @cogenta/theme-portfolio@1.4.9
+  - @cogenta/theme-restaurant@0.6.9
+  - @cogenta/theme-saas@0.6.9
+  - @cogenta/agents-builtin@0.7.10
+  - @cogenta/channels@0.3.25
+  - @cogenta/mcp@0.4.2
+  - @cogenta/commerce@0.5.20
+  - @cogenta/forms@0.2.25
+
 ## 0.26.0
 
 ### Minor Changes

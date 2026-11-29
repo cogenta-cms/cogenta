@@ -1,5 +1,14 @@
 # @cogenta/fleet
 
+## 0.1.31
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @cogenta/plugins@0.9.8
+  - @cogenta/agents-builtin@0.7.10
+  - @cogenta/channels@0.3.25
+
 ## 0.1.30
 
 ### Patch Changes

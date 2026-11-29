@@ -189,7 +189,11 @@ export function renderRichText(
         h(
           'figure',
           { class: 'cg-prose__figure' },
-          image(ctx, node.id, { sizes: '(min-width: 45rem) 40rem, 100vw' }),
+          // A figure is not held to the reading measure (themes give it the
+          // full column, `max-inline-size: none`), so the browser is told the
+          // column's width: announcing the 40rem measure made it fetch the
+          // 640px variant for a picture laid out at 800px or more.
+          image(ctx, node.id, { sizes: '(min-width: 64rem) 52rem, 100vw' }),
           node.caption === undefined ? null : h('figcaption', {}, node.caption),
         ),
       )

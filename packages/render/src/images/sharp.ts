@@ -28,6 +28,8 @@ interface SharpMetadataLike {
   readonly width?: number | undefined
   readonly height?: number | undefined
   readonly hasAlpha?: boolean | undefined
+  /** Frame count of an animated WebP; absent or 1 for a still. */
+  readonly pages?: number | undefined
 }
 
 interface SharpInstanceLike {
@@ -40,12 +42,13 @@ interface SharpInstanceLike {
   resize(options: { width: number; height: number; fit: 'fill' }): SharpInstanceLike
   flatten(options: { background: string }): SharpInstanceLike
   toFormat(format: string, options?: Readonly<Record<string, unknown>>): SharpInstanceLike
-  toBuffer(options: {
-    resolveWithObject: true
-  }): Promise<{ data: Uint8Array; info: { width: number; height: number } }>
+  toBuffer(options: { resolveWithObject: true }): Promise<{
+    data: Uint8Array
+    info: { width: number; height: number; pageHeight?: number | undefined }
+  }>
 }
 
-type SharpFactory = (input: Uint8Array) => SharpInstanceLike
+type SharpFactory = (input: Uint8Array, options?: { animated?: boolean }) => SharpInstanceLike
 
 /**
  * Loads `sharp` if the host application installed it. `null` is a normal
@@ -59,6 +62,9 @@ export async function loadSharpModule(): Promise<SharpFactory | null> {
     return null
   }
 }
+
+/** Output formats that can hold more than one frame. */
+const ANIMATED_FORMATS: ReadonlySet<ImageFormat> = new Set<ImageFormat>(['webp'])
 
 function encoderOptions(format: ImageFormat, quality: number): Readonly<Record<string, unknown>> {
   return format === 'png' ? { compressionLevel: 9 } : { quality }
@@ -106,6 +112,22 @@ export function createSharpTransformer(sharp: SharpFactory): ImageTransformer {
       }
 
       const { crop, resize } = operation
+      // An animated WebP keeps every frame when the variant is a plain resize
+      // into WebP, the one output format here that can carry them. sharp reads
+      // the first frame only unless told otherwise, which turned an animated
+      // diagram into a still in every `srcset` width while the original stayed
+      // animated.
+      // A turn, a mirror or a crop still works on the first frame alone: the
+      // editor (L39) shows one picture, and it is that picture it writes.
+      if (
+        (described.pages ?? 1) > 1 &&
+        ANIMATED_FORMATS.has(operation.format) &&
+        crop === null &&
+        (operation.rotate === undefined || operation.rotate === 0) &&
+        operation.mirror === undefined
+      ) {
+        pipeline = sharp(bytes, { animated: true })
+      }
       // Rotation first: sharp applies operations in call order, and the crop
       // rectangle is expressed in the rotated picture's coordinates.
       if (operation.rotate !== undefined && operation.rotate !== 0) {
@@ -147,7 +169,9 @@ export function createSharpTransformer(sharp: SharpFactory): ImageTransformer {
         return {
           bytes: data,
           width: info.width,
-          height: info.height,
+          // An animated result is a strip of frames: its `height` is all of
+          // them stacked, `pageHeight` the one a page lays out.
+          height: info.pageHeight ?? info.height,
           format: operation.format,
           contentType: contentTypeOf(operation.format),
         }

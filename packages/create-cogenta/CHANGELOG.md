@@ -1,5 +1,17 @@
 # create-cogenta
 
+## 0.8.9
+
+### Patch Changes
+
+- Updated dependencies [[`659bf4b`](https://github.com/cogenta-cms/cogenta/commit/659bf4b37eeeb30ab716e5e544c7d2869239cea4)]:
+  - @cogenta/render@0.6.9
+  - @cogenta/agents@0.13.2
+  - @cogenta/api@2.16.1
+  - @cogenta/cli@0.26.1
+  - @cogenta/starters@0.6.6
+  - @cogenta/theme-canonical@1.4.9
+
 ## 0.8.8
 
 ### Patch Changes

@@ -1,5 +1,12 @@
 # @cogenta/mcp
 
+## 0.4.2
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @cogenta/agents@0.13.2
+
 ## 0.4.1
 
 ### Patch Changes

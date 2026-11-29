@@ -1,5 +1,12 @@
 # @cogenta/channels
 
+## 0.3.25
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @cogenta/agents@0.13.2
+
 ## 0.3.24
 
 ### Patch Changes

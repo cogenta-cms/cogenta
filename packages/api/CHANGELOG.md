@@ -1,5 +1,14 @@
 # @cogenta/api
 
+## 2.16.1
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @cogenta/channels@0.3.25
+  - @cogenta/mcp@0.4.2
+  - @cogenta/forms@0.2.25
+
 ## 2.16.0
 
 ### Minor Changes

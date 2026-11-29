@@ -1,5 +1,11 @@
 # @cogenta/render
 
+## 0.6.9
+
+### Patch Changes
+
+- [#78](https://github.com/cogenta-cms/cogenta/pull/78) [`659bf4b`](https://github.com/cogenta-cms/cogenta/commit/659bf4b37eeeb30ab716e5e544c7d2869239cea4) Thanks [@georgesmomo](https://github.com/georgesmomo)! - An animated WebP now stays animated in its resized variants. The sharp tier read the first frame only, so every `srcset` width of an animated diagram was a still while the original kept moving; a plain resize into WebP now keeps every frame, and the variant reports one frame's height rather than the height of the whole strip. A turn, a mirror, a crop or a change to a format without frames still writes the first frame, as before. The WebAssembly tier is unchanged and keeps writing the first frame.
+
 ## 0.6.8
 
 ### Patch Changes

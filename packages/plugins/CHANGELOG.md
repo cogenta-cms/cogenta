@@ -1,5 +1,13 @@
 # @cogenta/plugins
 
+## 0.9.8
+
+### Patch Changes
+
+- Updated dependencies [[`659bf4b`](https://github.com/cogenta-cms/cogenta/commit/659bf4b37eeeb30ab716e5e544c7d2869239cea4)]:
+  - @cogenta/render@0.6.9
+  - @cogenta/agents@0.13.2
+
 ## 0.9.7
 
 ### Patch Changes

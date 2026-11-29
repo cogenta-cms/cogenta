@@ -1,5 +1,13 @@
 # @cogenta/theme-magazine
 
+## 1.4.9
+
+### Patch Changes
+
+- Updated dependencies [[`659bf4b`](https://github.com/cogenta-cms/cogenta/commit/659bf4b37eeeb30ab716e5e544c7d2869239cea4), [`b1c2c3a`](https://github.com/cogenta-cms/cogenta/commit/b1c2c3a2e5f9ec07973452140e6f4042ea574954)]:
+  - @cogenta/render@0.6.9
+  - @cogenta/theme-kit@0.10.1
+
 ## 1.4.8
 
 ### Patch Changes

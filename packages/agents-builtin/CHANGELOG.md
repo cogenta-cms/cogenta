@@ -1,5 +1,12 @@
 # @cogenta/agents-builtin
 
+## 0.7.10
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @cogenta/agents@0.13.2
+
 ## 0.7.9
 
 ### Patch Changes

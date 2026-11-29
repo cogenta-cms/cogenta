@@ -1,5 +1,13 @@
 # @cogenta/theme-kit
 
+## 0.10.1
+
+### Patch Changes
+
+- [#78](https://github.com/cogenta-cms/cogenta/pull/78) [`b1c2c3a`](https://github.com/cogenta-cms/cogenta/commit/b1c2c3a2e5f9ec07973452140e6f4042ea574954) Thanks [@georgesmomo](https://github.com/georgesmomo)! - A picture placed in rich text now announces the column's width to the browser (`sizes="(min-width: 64rem) 52rem, 100vw"`). Themes give a prose figure the full column rather than the 40rem reading measure, so announcing 40rem made browsers fetch the 640px variant for a picture laid out at 800px or more, and diagrams came out blurred.
+- Updated dependencies [[`659bf4b`](https://github.com/cogenta-cms/cogenta/commit/659bf4b37eeeb30ab716e5e544c7d2869239cea4)]:
+  - @cogenta/render@0.6.9
+
 ## 0.10.0
 
 ### Minor Changes
